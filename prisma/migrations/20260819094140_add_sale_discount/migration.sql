@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `sale` ADD COLUMN `discount` DOUBLE NOT NULL DEFAULT 0;

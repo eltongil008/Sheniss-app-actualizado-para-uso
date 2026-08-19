@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE `product` ADD COLUMN `costPrice` DOUBLE NOT NULL DEFAULT 0;
+
+-- AlterTable
+ALTER TABLE `sale` ADD COLUMN `profit` DOUBLE NOT NULL DEFAULT 0;

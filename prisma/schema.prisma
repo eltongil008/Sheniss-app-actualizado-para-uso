@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String
+}
+
+model Product {
+  id         Int       @id @default(autoincrement())
+  name       String
+  price      Float
+  costPrice  Float     @default(0)
+  stock      Float     @default(0)
+  soldQty    Float     @default(0)
+  unit       String    @default("UN")
+  expiryDate DateTime?
+  createdAt  DateTime  @default(now())
+
+  purchases Purchase[]
+  losses    ProductLoss[]
+}
+
+model Sale {
+  id            Int      @id @default(autoincrement())
+  product       String
+  productId     Int?
+  quantity      Float
+  amount        Float
+  discount      Float    @default(0)
+  profit        Float    @default(0)
+  cancelled     Boolean  @default(false)
+  paymentMethod String   @default("Dinheiro")
+  createdAt     DateTime @default(now())
+}
+
+model Supplier {
+  id            Int      @id @default(autoincrement())
+  name          String
+  contactPerson String?
+  phone         String?
+  whatsapp      String?
+  email         String?
+  address       String?
+  nuit          String?
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  purchases Purchase[]
+}
+
+model Purchase {
+  id         Int      @id @default(autoincrement())
+  supplierId Int
+  productId  Int
+  quantity   Float
+  costPrice  Float
+  total      Float
+  createdAt  DateTime @default(now())
+
+  supplier Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model ProductLoss {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  type      String
+  quantity  Float
+  costPrice Float
+  total     Float
+  reason    String?
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
